@@ -152,22 +152,30 @@ table.cal{width:100%;border-collapse:collapse;table-layout:fixed}
 #gskip{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
   background:transparent;border:1px solid var(--line);color:var(--faint);font-size:13px;padding:8px 22px;border-radius:99px;cursor:pointer;font-family:var(--sans);z-index:3}
 #gskip:hover{color:var(--dim)}
-#gfound{position:relative;text-align:center;z-index:2;padding:0 24px;max-width:420px;text-shadow:0 1px 10px rgba(0,0,0,.85)}
-#gfound .ganimal{height:min(38vmin,170px);margin:0 auto 6px;display:block;object-fit:contain;
+#gfound{position:relative;text-align:center;z-index:2;width:100%;max-width:420px;max-height:100%;overflow:auto;padding:14px 18px;text-shadow:0 1px 10px rgba(0,0,0,.85)}
+#gfound .ganimal{width:min(46vmin,200px);max-width:100%;height:min(38vmin,170px);margin:0 auto 6px;display:block;object-fit:contain;
   filter:drop-shadow(0 0 46px rgba(255,201,77,.45));animation:gpop .55s cubic-bezier(.34,1.56,.64,1)}
 @keyframes gpop{0%{transform:scale(0) rotate(-8deg);opacity:0}70%{transform:scale(1.12) rotate(2deg)}100%{transform:scale(1)}}
 #gfound .glucky{font-family:var(--serif);font-weight:900;font-size:clamp(30px,7vw,40px);color:var(--beam);animation:gpop .55s .12s cubic-bezier(.34,1.56,.64,1) backwards}
-#gfound .gwho{margin-top:6px;font-size:16.5px;color:var(--moon)}
+#gfound .gwho{line-height:1.55;text-wrap:balance;margin-top:6px;font-size:16.5px;color:var(--moon)}
 #gfound .gwho b{color:var(--beam)}
-#gfound .grare{margin-top:6px;font-size:13px;color:var(--beam);letter-spacing:.08em}
 #gfound .gnear{margin-top:16px;font-size:15px;color:var(--moon)}
 #gfound .gnear b{color:var(--beam);font-family:var(--serif);font-size:18px}
 #gfound .gother{margin-top:4px;font-size:13px;color:var(--dim)}
 #gfound .gbtns{display:flex;flex-direction:column;gap:10px;margin-top:24px;align-items:center}
 #gfound .ggo{background:var(--beam);color:#241A02;border:none;font-weight:700;font-size:15.5px;padding:14px 26px;border-radius:13px;cursor:pointer;font-family:var(--sans);box-shadow:0 4px 26px rgba(255,201,77,.3)}
 #gfound .ggo:hover{background:#FFD873}
-#gfound .gx{background:transparent;border:none;color:var(--faint);font-size:13.5px;padding:8px 18px;cursor:pointer;font-family:var(--sans);text-decoration:underline;text-underline-offset:3px}
-#gfound .gx:hover{color:var(--dim)}
+#gfound .gx{background:transparent;border:none;color:var(--dim);min-height:44px;font-size:13.5px;padding:8px 18px;cursor:pointer;font-family:var(--sans);text-decoration:underline;text-underline-offset:3px}
+#gfound .galt{display:flex;gap:8px}
+#gfound #gagain{color:var(--moon)}
+#gfound .ganimal,#gresult img{image-rendering:pixelated}
+@media(max-height:510px){
+  #gfound .ganimal{height:24vh}#gfound .glucky{font-size:23px}
+  #gfound .gnear,#gfound .gbtns{margin-top:5px}#gfound .gbtns{gap:2px}
+  #gfound .ggo{padding:9px 18px}
+}
+@media(max-width:960px){#list{scroll-margin-top:110px}}
+#gfound .gx:hover,#gfound #gagain:hover{color:var(--beam)}
 @media(prefers-reduced-motion:reduce){.gbeam{animation:none;opacity:.5}#gfound .ganimal,#gfound .glucky{animation:none}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
 .legend i{display:inline-block;width:7px;height:7px;border-radius:99px;margin-right:5px}
@@ -466,6 +474,7 @@ const T0=todayTW(),T1=addDays(T0,WINDOW_DAYS);
 let SESSIONS=[],BYDATE=new Map(),NEWS='',REST=new Set(),OUTING=new Set(),RESTING={};
 let COUNTS_OK=true;  /* public_counts 有沒有讀到；false 時名額一律顯示「名額請洽報名頁」 */
 let fType='全部',fSeats=false,fWeekend=false,fDate=null,fCharter=false,fLoc='全部';
+let fAnimal=null;
 const FB_DM='https://m.me/TPHAEcotourism';
 /* 可包場的日子：非公休、非出遊日、沒被多天活動（如大小雪山 7/18-19）蓋住，
    且當天「開成」的單日活動 ≤ 1 場。回傳 Map(日期→開成場數) */
@@ -629,7 +638,7 @@ async function load(){
   BYDATE=new Map();
   for(const s of list){if(!BYDATE.has(s.date))BYDATE.set(s.date,[]);BYDATE.get(s.date).push(s)}
   if(NEWS){document.getElementById('newsTx').textContent=NEWS;document.getElementById('news').hidden=false}
-  /* 夜裡的小動物：跑馬燈圖示、穿山甲裝飾、遭遇抽選（設定都來自後台 settings/public_counts） */
+  /* 夜裡的小動物：後台跑馬燈圖示與遭遇設定，另搭配下方的 NIGHT_ANIMALS */
   if(mainF.marqueeIcon){
     const ic=document.getElementById('newsIcon');
     ic.src='./'+encodeURIComponent(mainF.marqueeIcon);
@@ -643,16 +652,12 @@ async function load(){
 
 /* ═══ 篩選 ═══ */
 function filtered(){
-  return SESSIONS.filter(s=>
-    (fType==='全部'||s.type===fType)&&
-    (fLoc==='全部'||s.loc===fLoc)&&
-    (!fSeats||s.remaining>0)&&
-    (!fWeekend||s.dow===0||s.dow===6)&&
-    (!fDate||s.date===fDate));
+  return filteredNoDate().filter(s=>!fDate||s.date===fDate);
 }
 /* 月曆點點與可點狀態依「日期以外的篩選」計算，選了某天其他天仍可點 */
 function filteredNoDate(){
   return SESSIONS.filter(s=>
+    (!fAnimal||fAnimal.matches.has(s))&&
     (fType==='全部'||s.type===fType)&&
     (fLoc==='全部'||s.loc===fLoc)&&
     (!fSeats||s.remaining>0)&&
@@ -663,12 +668,20 @@ function buildToolbar(){
   tb.innerHTML='';
   /* 第一行：系列；第二行：功能開關（手機各自獨立橫向捲動，開關不再被擠出畫面） */
   const r1=document.createElement('div');r1.className='trow';
+  if(fAnimal){
+    const b=document.createElement('button');
+    b.className='chip tg on';
+    b.textContent=fAnimal.name+' ×';
+    b.setAttribute('aria-label','取消篩選'+fAnimal.name);
+    b.onclick=()=>{fAnimal=null;buildToolbar();renderCal();renderList()};
+    r1.appendChild(b);
+  }
   const types=['全部',...new Set(SESSIONS.map(s=>s.type))];
   for(const t of types){
     const b=document.createElement('button');
-    b.className='chip'+(t===fType?' on':'');
+    b.className='chip'+(!fAnimal&&t===fType?' on':'');
     b.innerHTML=(t==='全部'?'全部':`<span class="dot" style="--dot:${TYPE_COLOR[t]}"></span>${t}`);
-    b.onclick=()=>{fType=t;buildToolbar();renderCal();renderList()};
+    b.onclick=()=>{fAnimal=null;fType=t;buildToolbar();renderCal();renderList()};
     r1.appendChild(b);
   }
   const r2=document.createElement('div');r2.className='trow';
@@ -691,7 +704,7 @@ function buildToolbar(){
     sel,
     mk('只看有名額',()=>fSeats,()=>fSeats=!fSeats),
     mk('只看週末',()=>fWeekend,()=>fWeekend=!fWeekend),
-    mk('可包場的日子',()=>fCharter,()=>{fCharter=!fCharter;fDate=null})
+    mk('可包場的日子',()=>fCharter,()=>{fAnimal=null;fCharter=!fCharter;fDate=null})
   );
   tb.append(r1,r2);
 }
@@ -826,32 +839,51 @@ const GACHA_MIN_MS=1500; /* 搜尋動畫至少播這麼久（gachaShownAt 由頁
    水蛇的「水生蛇類」比對不到「水裡篇」），前端補上別名讓抽選池完整。
    之後若在後台把關鍵字補齊，這裡的補丁自然變成無害的重複。 */
 const MASCOT_PATCH={
-  '冬季限定蛙':{kw:['夜訪蛙類','青蛙','蛙類系列'],who:'青蛙'},
+  '冬季限定蛙':{tpl:'winter-frog',kw:['夜訪蛙類','青蛙','蛙類系列'],who:'青蛙'},
   '水蛇':{kw:['水裡篇'],gifs:[{filename:'watersnake_peek.gif',action:'探出頭來看你',weight:100}]},
 };
-function gachaPick(){
-  /* 只從「目前還有名額的系列」抽，保證遇到的動物一定有場次可報。
-     機率：把所有合格系列的 GIF 攤平成一池，每個 GIF 等機率（世祥 2026-07-11 指定）。 */
-  const flat=[];
+/* 用活動代號比對，以免季節改名漏掉場次。相同檔名只放入一次，後台設定優先。 */
+const NIGHT_ANIMALS=[
+  {tpl:'winter-mammal',label:'冬季哺乳動物',animals:[
+    ['白鼻心','palm-civet','在樹枝上回頭張望'],
+    ['鼬獾','badger','在落葉間撥土覓食'],
+    ['麝香貓','small-civet','壓低身體鑽進草叢'],
+    ['山羌','muntjac','轉頭看了一眼，低頭繼續走'],
+  ]},
+  {tpl:'starter',label:'新手夜觀',animals:[
+    ['黃口攀蜥','lizard','趴在葉柄上，慢慢闔上眼睛'],
+    ['日本棘竹節蟲','stick','抓著葉片，輕輕晃動身體'],
+  ]},
+  {tpl:'winter-frog',label:'冬季蛙類',animals:[
+    ['台北樹蛙','treefrog','鼓起鳴囊鳴叫'],
+    ['拉都希氏赤蛙','latouche','在淺水裡鳴叫'],
+  ]},
+];
+function gachaPool(){
+  const available=SESSIONS.filter(s=>s.bookable&&s.remaining>0);
+  const pool=new Map();
+  function add(who,label,g,ss){
+    if(!g.filename||!ss.length||pool.has(g.filename))return;
+    pool.set(g.filename,{
+      who,label,gif:g.filename,action:g.action||'',rare:(+g.weight||1)<=10,
+      ss,dates:[...new Set(ss.map(s=>s.date))],
+    });
+  }
   for(const th of MASCOTS){
-    const patch=MASCOT_PATCH[String(th.name||'').trim()]||{};
+    const name=String(th.name||'').trim(),patch=MASCOT_PATCH[name]||{};
     const kws=String(th.keywords||'').split(/[,，]/).map(x=>x.trim()).filter(Boolean).concat(patch.kw||[]);
-    if(!kws.length)continue;
-    const ss=SESSIONS.filter(s=>s.bookable&&s.remaining>0&&kws.some(k=>(s.title+' '+s.short+' '+s.id).includes(k)));
-    if(!ss.length)continue;
-    for(const g of (th.gifs||[]).concat(patch.gifs||[]).filter(g=>g.filename)){
-      flat.push({th,g,ss,who:patch.who});
+    const ss=available.filter(s=>(patch.tpl&&s.tpl===patch.tpl)||
+      kws.some(k=>(s.title+' '+s.short+' '+s.id).includes(k)));
+    const who=patch.who||name.replace(/系列$/,'');
+    for(const g of (th.gifs||[]).concat(patch.gifs||[]))add(who,who,g,ss);
+  }
+  for(const {tpl,label,animals} of NIGHT_ANIMALS){
+    const ss=available.filter(s=>s.tpl===tpl);
+    for(const [who,slug,action] of animals){
+      add(who,label,{filename:'night-'+slug+'.gif',action,weight:100},ss);
     }
   }
-  if(!flat.length)return null;
-  const {th,g,ss,who}=flat[Math.floor(Math.random()*flat.length)];
-  const dates=[...new Set(ss.map(s=>s.date))]; /* SESSIONS 已依日期排序 */
-  return{
-    gif:g.filename,action:g.action||'',
-    who:who||String(th.name||'').replace(/系列$/,''),
-    rare:(+g.weight||1)<=10, /* 「超幸運」標籤仍依後台 weight 判定 */
-    type:ss[0].type, n:ss.length, dates,
-  };
+  return [...pool.values()];
 }
 function fmtDate(iso,withWeek){
   const[,m,d]=iso.split('-');
@@ -869,7 +901,8 @@ function renderGachaBadge(){
   if(window.gachaResult){
     const r=window.gachaResult;
     el.innerHTML=`<img src="./${encodeURIComponent(r.gif)}" alt="">
-      <span>你今天夜觀到了「<b>${r.who}</b>」${r.rare?'——超稀有的瞬間':''}，好幸運！</span>`;
+      <span>你今天夜觀到了「<b></b>」${r.rare?'——超稀有的瞬間':''}，好幸運！</span>`;
+    el.querySelector('b').textContent=r.who;
   }else if(window.gachaSkipped){
     el.innerHTML=`<span class="gsil">？</span><span>剛剛好像有什麼黑影閃過去了⋯重新整理再找一次</span>`;
   }else{el.hidden=true;return}
@@ -881,36 +914,62 @@ function gachaReveal(){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wait=reduced?0:Math.max(0,(window.gachaShownAt||0)+GACHA_MIN_MS-Date.now());
   setTimeout(()=>{
-    /* 等待期間被跳過／黑幕已收 → 不揭曉 */
-    if(window.gachaSkipped||!document.getElementById('gacha'))return;
-    const e=gachaPick();
-    if(!e){gachaClose();return}
-    window.gachaResult={who:e.who,gif:e.gif,rare:e.rare};
-    renderGachaBadge();
+    if(window.gachaSkipped||!g.isConnected)return;
+    const pool=gachaPool();
+    if(!pool.length){gachaClose();return}
     document.getElementById('gsearch').hidden=true;
-    const skip=document.getElementById('gskip');if(skip)skip.hidden=true;
-    g.classList.add('found'); /* 光束定住：找到了 */
+    document.getElementById('gskip').hidden=true;
+    g.classList.add('found');
     const box=document.getElementById('gfound');
-    const others=e.dates.slice(1,4).map(d=>fmtDate(d,false)).join('、');
-    box.innerHTML=`
-      <img class="ganimal" src="./${encodeURIComponent(e.gif)}" alt="">
-      <div class="glucky">${e.rare?'✨✨ 超幸運 ✨✨':'好幸運！'}</div>
-      <div class="gwho">你遇到了<b>${e.who}</b>${e.action?`——正在${e.action}`:''}</div>
-      ${e.rare?'<div class="grare">這個動作出現機率不到 10%</div>':''}
-      <div class="gnear">想見到本尊嗎？最近一場：<b>${fmtDate(e.dates[0],true)}</b></div>
-      ${others?`<div class="gother">其他還有 ${others}${e.dates.length>4?'⋯':''}</div>`:''}
-      <div class="gbtns">
-        <button class="ggo" id="ggo">看更多${e.who}場次 →</button>
-        <button class="gx" id="gx">關閉</button>
-      </div>`;
-    box.hidden=false;
-    document.getElementById('ggo').onclick=()=>{
-      fType=e.type;fDate=null;fCharter=false;
-      buildToolbar();renderCal();renderList();
-      gachaClose();
-      document.getElementById('list').scrollIntoView({block:'start'});
-    };
-    document.getElementById('gx').onclick=gachaClose;
+    const seen=new Set();
+    const canRetry=new Set(pool.map(e=>e.who)).size>1;
+    function draw(previous){
+      /* 初次每個 GIF 等機率。再找時先看尚未出現的動物，整輪看完才重置。 */
+      let choices=pool.filter(e=>!seen.has(e.who));
+      if(!choices.length){
+        seen.clear();
+        choices=pool.filter(e=>e.who!==previous);
+      }
+      const e=choices[Math.floor(Math.random()*choices.length)];
+      seen.add(e.who);
+      window.gachaResult={who:e.who,gif:e.gif,rare:e.rare};
+      renderGachaBadge();
+      const others=e.dates.slice(1,4).map(d=>fmtDate(d,false)).join('、');
+      box.innerHTML=`
+        <img class="ganimal" src="./${encodeURIComponent(e.gif)}" alt="">
+        <div class="glucky">${e.rare?'✨✨ 超幸運 ✨✨':'好幸運！'}</div>
+        <div class="gwho" aria-live="polite">你遇到了<b></b><span></span></div>
+        <div class="gnear">最近一場：<b>${fmtDate(e.dates[0],true)}</b></div>
+        ${others?`<div class="gother">其他還有 ${others}${e.dates.length>4?'⋯':''}</div>`:''}
+        <div class="gbtns">
+          <button class="ggo" id="ggo"></button>
+          <div class="galt">
+            ${canRetry?'<button class="gx" id="gagain">再找一隻</button>':''}
+            <button class="gx" id="gx">關閉</button>
+          </div>
+        </div>`;
+      box.querySelector('.gwho b').textContent=e.who;
+      box.querySelector('.gwho span').textContent=e.action?(e.gif.startsWith('night-')?'，牠':'，正在')+e.action+'。':'！';
+      const go=box.querySelector('#ggo');
+      go.textContent='看'+e.label+'場次 →';
+      go.onclick=()=>{
+        /* 「其他」包含野兔和冬季哺乳動物，需精確篩出剛才顯示的場次。 */
+        fAnimal={name:e.label,matches:new Set(e.ss)};
+        fType='全部';fDate=null;fCharter=false;
+        calY=+e.dates[0].slice(0,4);calM=+e.dates[0].slice(5,7);
+        buildToolbar();renderCal();renderList();
+        gachaClose();
+        document.getElementById('list').scrollIntoView({block:'start'});
+      };
+      box.querySelector('#gx').onclick=gachaClose;
+      box.hidden=false;
+      if(canRetry){
+        const again=box.querySelector('#gagain');
+        again.onclick=()=>draw(e.who);
+        if(previous)again.focus({preventScroll:true});
+      }
+    }
+    draw();
   },wait);
 }
 /* 可包場模式：列出所有符合「當天開成 ≤ 1 場」的日子 */
