@@ -2,3 +2,16 @@
   publish = "."
   command = "echo 'Using prebuilt static site files from repository root'"
 
+
+# 既有書籤與對外連結繼續有效。其他歷史頁面不受影響。
+[[redirects]]
+  from = "/"
+  to = "https://tphaecotourism.com/night-calendar"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/index.html"
+  to = "https://tphaecotourism.com/night-calendar"
+  status = 302
+  force = true
