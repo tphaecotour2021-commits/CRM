@@ -842,27 +842,119 @@ const MASCOT_PATCH={
   '冬季限定蛙':{tpl:'winter-frog',kw:['夜訪蛙類','青蛙','蛙類系列'],who:'青蛙'},
   '水蛇':{kw:['水裡篇'],gifs:[{filename:'watersnake_peek.gif',action:'探出頭來看你',weight:100}]},
 };
-/* 用活動代號比對，以免季節改名漏掉場次。相同檔名只放入一次，後台設定優先。 */
+/* 依活動代號配對。每列為動物、帶版本的圖檔、動作、後台沿用的原檔名（選填）。 */
 const NIGHT_ANIMALS=[
-  {tpl:'winter-mammal',label:'冬季哺乳動物',animals:[
-    ['白鼻心','palm-civet','在樹枝上回頭張望'],
-    ['鼬獾','badger','在落葉間撥土覓食'],
-    ['麝香貓','small-civet','壓低身體鑽進草叢'],
-    ['山羌','muntjac','轉頭看了一眼，低頭繼續走'],
+  {tpl:["winter-mammal"],label:'冬季哺乳動物',animals:[
+    ["白鼻心","night-palm-civet-6309d6df7c.gif","在樹枝上回頭張望","night-palm-civet.gif"],
+    ["山羌","night-muntjac-1f1518fd10.gif","轉頭看了一眼，低頭繼續走","night-muntjac.gif"],
+    ["鼬獾","night-badger-7964b9e185.gif","在落葉間撥土覓食","night-badger.gif"],
+    ["麝香貓","night-small-civet-813ce975a9.gif","壓低身體鑽進草叢","night-small-civet.gif"],
+    ["白鼻心","night-civet-rail-7711c4d4b1.gif","前腳搭上欄杆，翻到另一頭"],
+    ["麝香貓","night-civet-turn-82275924b2.gif","在路邊轉過身來"],
+    ["山羌","night-muntjac-brush-f3661d9562.gif","低頭鑽進灌叢"],
+    ["穿山甲","night-pangolin-3c106a2422.gif","撥開泥土，鑽進洞裡","pangolin_digging.gif"],
   ]},
-  {tpl:'starter',label:'新手夜觀',animals:[
-    ['黃口攀蜥','lizard','趴在葉柄上，慢慢闔上眼睛'],
-    ['日本棘竹節蟲','stick','抓著葉片，輕輕晃動身體'],
+  {tpl:["starter"],label:'新手夜觀',animals:[
+    ["黃口攀蜥","night-lizard-a4a4f64c9e.gif","趴在葉柄上，慢慢闔上眼睛","night-lizard.gif"],
+    ["日本棘竹節蟲","night-stick-537e206d94.gif","抓著葉片，輕輕晃動身體","night-stick.gif"],
   ]},
-  {tpl:'winter-frog',label:'冬季蛙類',animals:[
-    ['台北樹蛙','treefrog','鼓起鳴囊鳴叫'],
-    ['拉都希氏赤蛙','latouche','在淺水裡鳴叫'],
+  {tpl:["winter-frog"],label:'冬季蛙類',animals:[
+    ["台北樹蛙","night-treefrog-e65f097510.gif","鼓起鳴囊鳴叫","night-treefrog.gif"],
+    ["拉都希氏赤蛙","night-latouche-e3f3fadd13.gif","在淺水裡鳴叫","night-latouche.gif"],
+    ["台北樹蛙","night-treefrog-leaf-8b4c79aac0.gif","趴在葉片上休息"],
+    ["青蛙","night-frog-leap-a427cdfbed.gif","從樹枝上跳了下來","frog_jumping.gif"],
+    ["青蛙","night-frog-surface-e519afe16a.gif","從泥水裡探出頭來","frog_mub.gif"],
+  ]},
+  {tpl:["rabbit"],label:'野兔',animals:[
+    ["台灣野兔","night-hare-dash-93e4e82f83.gif","一蹬後腿就跑了出去"],
+    ["台灣野兔","night-hare-listen-7b60042b46.gif","挺起身子，轉了轉耳朵"],
+    ["台灣野兔","night-hare-graze-1eb24f7287.gif","低頭啃草"],
+    ["台灣野兔","night-hare-sprint-7a6e15850a.gif","飛快地跑過草地","hare-run.gif"],
+    ["台灣野兔","night-hare-hop-8c8fd3ac3d.gif","在草地上連跳了幾步","hare_run.gif"],
+    ["台灣野兔","night-hare-ears-b243f62fb5.gif","從草叢裡探出耳朵","listening.gif"],
+  ]},
+  {tpl:["daan-squirrel","xindian-squirrel","xitou-squirrel"],label:'飛鼠',animals:[
+    ["大赤鼯鼠","night-red-squirrel-groom-5213906282.gif","低頭整理飛膜"],
+    ["大赤鼯鼠","night-squirrel-fruit-ff84c8ab4f.gif","拉過樹枝吃果子"],
+    ["領角鴞","night-scops-look-fb329c0388.gif","站在樹枝上回頭望"],
+  ]},
+  {tpl:["xitou-squirrel"],label:'溪頭飛鼠',animals:[
+    ["鉛色水鶇","night-redstart-604ea64a9e.gif","在溪邊連擺了幾下尾羽"],
+    ["白面鼯鼠","night-white-squirrel-paw-886e0b4741.gif","把前腳湊到嘴邊"],
+  ]},
+  {tpl:["winter-bird"],label:'日訪猛禽',animals:[
+    ["大麻鷺","night-bittern-b928b546f1.gif","在草叢裡伸長脖子"],
+    ["黑翅鳶","night-kite-return-f676ca67d9.gif","飛回樹梢停了下來"],
+    ["白腹秧雞","night-waterhen-389ab5c51b.gif","翹著尾巴，在草間啄食"],
+    ["猛禽","night-raptor-9747e2f741.gif","振翅後展開雙翼滑翔","eagle.gif"],
+  ]},
+  {tpl:["winter-waterbird"],label:'冬季水鳥',animals:[
+    ["小鸊鷉","night-grebe-9622e73800.gif","低頭梳理羽毛"],
+    ["翠鳥","night-kingfisher-158b4a0784.gif","站在木樁上低頭看水面"],
+    ["花嘴鴨","night-spotbill-ec42e4cc1d.gif","一頭栽進水裡，翹起尾巴覓食"],
+  ]},
+  {tpl:["yilan-bird"],label:'宜蘭水鳥',animals:[
+    ["魚鷹","night-osprey-61a2c177bf.gif","俯衝入水抓魚"],
+  ]},
+  {tpl:["ymsnake"],label:'與蛇同行・樹蛇篇',animals:[
+    ["泰雅鈍頭蛇","night-atayal-458ab6def3.gif","探出頭來，吐了吐舌頭"],
+    ["蟋螽","night-katydid-cde5b39016.gif","停在枝條上產卵"],
+    ["過山刀","night-branch-snake-993cdcb37b.gif","在枝條上昂起頭來"],
+  ]},
+  {tpl:["shilin-snake","xinyi-snake"],label:'與蛇同行・陸上篇',animals:[
+    ["龜殼花","night-land-snake-4118fb5f32.gif","盤著身子吐舌頭","land-snake.gif"],
+  ]},
+  {tpl:["neihu-snake"],label:'與蛇同行・水裡篇',animals:[
+    ["白腹游蛇","night-water-swim-6a6f4959a4.gif","貼著水面游過去"],
+    ["唐水蛇","night-tang-dive-41e070c8e8.gif","露出頭來，又潛回水中"],
+    ["水蛇","night-water-sway-1ff4b6cf96.gif","擺動身體往前游","water snake.gif"],
+    ["水蛇","night-water-cross-256d202945.gif","游過了溪潭","watersnake.gif"],
+    ["水蛇","night-water-peek-2b18d8a942.gif","浮出水面，吐了吐舌頭","watersnake_peek.gif"],
+  ]},
+  {tpl:["zhongzheng-snake"],label:'日訪蛇類',animals:[
+    ["糞金龜","night-scarab-f514e7ecce.gif","在糞球上轉了個身"],
+  ]},
+  {tpl:["bluefrog"],label:'夜訪藍蛙',animals:[
+    ["褐鷹鴞","night-boobook-183d5fc474.gif","停在電線上，抬頭往上看"],
+  ]},
+  {tpl:["night-walk"],label:'深夜走走',animals:[
+    ["盤古蟾蜍","night-toad-9891380331.gif","抬起前腳拂過眼睛"],
+    ["刺鼠","night-spiny-rat-f606c93e41.gif","捧著果子一口一口啃"],
+  ]},
+  {tpl:["tainan"],label:'台南生態探險',animals:[
+    ["水雉","night-jacana-21c92e3413.gif","踩著浮葉走了過去"],
+    ["招潮蟹","night-crab-wave-fe01061116.gif","揮了揮大螯"],
+    ["招潮蟹","night-crab-burrow-a7bcf05d5d.gif","側著身子回到洞裡"],
+    ["彈塗魚","night-mud-turn-cb11e78330.gif","在雨中掉了個頭"],
+    ["弧邊管招潮蟹","night-fiddler-14c64e7a8c.gif","用小螯夾起泥沙覓食"],
+    ["大彈塗魚","night-mudskipper-5fdd7c2eab.gif","從泥灘上一躍而起"],
+  ]},
+  {tpl:["taiping"],label:'黃喉貂',animals:[
+    ["黃喉貂","night-marten-06dd1a9089.gif","跑過濕漉漉的路面"],
+  ]},
+  {tpl:["lanyu"],label:'蘭嶼生態團',animals:[
+    ["天牛","night-longhorn-54dc74e1cd.gif","展開翅膀飛了起來"],
+    ["白點球背象鼻蟲","night-weevil-bd3fc95a52.gif","繞著草莖爬了一圈"],
+    ["椰子蟹","night-coconut-5bc1a79168.gif","跨過路上的黃線"],
+    ["海蛇","night-reef-turn-a52dbb851f.gif","在礁石邊折返"],
   ]},
 ];
+const NIGHT_REPLACEMENTS=new Map();
+for(const group of NIGHT_ANIMALS){
+  for(const [who,filename,action,original] of group.animals){
+    if(original)NIGHT_REPLACEMENTS.set(original,{who,filename,action});
+  }
+}
 function gachaPool(){
   const available=SESSIONS.filter(s=>s.bookable&&s.remaining>0);
   const pool=new Map();
   function add(who,label,g,ss){
+    /* 保留後台的配對和稀有度，同一張新版動畫只放入一次。 */
+    const updated=NIGHT_REPLACEMENTS.get(g.filename);
+    if(updated){
+      who=updated.who;
+      g={...g,filename:updated.filename,action:updated.action};
+    }
     if(!g.filename||!ss.length||pool.has(g.filename))return;
     pool.set(g.filename,{
       who,label,gif:g.filename,action:g.action||'',rare:(+g.weight||1)<=10,
@@ -878,9 +970,9 @@ function gachaPool(){
     for(const g of (th.gifs||[]).concat(patch.gifs||[]))add(who,who,g,ss);
   }
   for(const {tpl,label,animals} of NIGHT_ANIMALS){
-    const ss=available.filter(s=>s.tpl===tpl);
-    for(const [who,slug,action] of animals){
-      add(who,label,{filename:'night-'+slug+'.gif',action,weight:100},ss);
+    const ss=available.filter(s=>tpl.includes(s.tpl));
+    for(const [who,filename,action] of animals){
+      add(who,label,{filename,action,weight:100},ss);
     }
   }
   return [...pool.values()];
@@ -922,16 +1014,19 @@ function gachaReveal(){
     g.classList.add('found');
     const box=document.getElementById('gfound');
     const seen=new Set();
-    const canRetry=new Set(pool.map(e=>e.who)).size>1;
+    const canRetry=pool.length>1;
+    /* 只有一種動物有場次時，也能看牠的其他動作。 */
+    const oneSpecies=new Set(pool.map(e=>e.who)).size===1;
+    const encounter=e=>oneSpecies?e.gif:e.who;
     function draw(previous){
       /* 初次每個 GIF 等機率。再找時先看尚未出現的動物，整輪看完才重置。 */
-      let choices=pool.filter(e=>!seen.has(e.who));
+      let choices=pool.filter(e=>!seen.has(encounter(e)));
       if(!choices.length){
         seen.clear();
-        choices=pool.filter(e=>e.who!==previous);
+        choices=pool.filter(e=>encounter(e)!==previous);
       }
       const e=choices[Math.floor(Math.random()*choices.length)];
-      seen.add(e.who);
+      seen.add(encounter(e));
       window.gachaResult={who:e.who,gif:e.gif,rare:e.rare};
       renderGachaBadge();
       const others=e.dates.slice(1,4).map(d=>fmtDate(d,false)).join('、');
@@ -965,7 +1060,7 @@ function gachaReveal(){
       box.hidden=false;
       if(canRetry){
         const again=box.querySelector('#gagain');
-        again.onclick=()=>draw(e.who);
+        again.onclick=()=>draw(encounter(e));
         if(previous)again.focus({preventScroll:true});
       }
     }
